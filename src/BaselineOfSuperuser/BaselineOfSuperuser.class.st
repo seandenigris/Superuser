@@ -9,22 +9,23 @@ A few directions:
 - verify authenticity of servers/downloads
 "
 Class {
-	#name : #BaselineOfSuperuser,
-	#superclass : #BaselineOf,
-	#category : #BaselineOfSuperuser
+	#name : 'BaselineOfSuperuser',
+	#superclass : 'BaselineOf',
+	#category : 'BaselineOfSuperuser',
+	#package : 'BaselineOfSuperuser'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BaselineOfSuperuser class >> exampleSupportFolder [
 	^ FileLocator localDirectory / 'iceberg' / 'seandenigris' / 'Superuser'/ 'example support'
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BaselineOfSuperuser class >> isDynabook [
 	^ true
 ]
 
-{ #category : #baseline }
+{ #category : 'baseline' }
 BaselineOfSuperuser >> baseline: spec [
 	<baseline>
 
@@ -56,16 +57,14 @@ BaselineOfSuperuser >> baseline: spec [
 			spec requires: #(PetitParser2). ] ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BaselineOfSuperuser >> customProjectAttributes [
 	^ self isGTImage
 			ifFalse: [ #(notGToolkit) ]
 			ifTrue: [ #(GToolkit) ]
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 BaselineOfSuperuser >> isGTImage [
-	
-	^ RPackageOrganizer default packageNames anySatisfy: [ :pn | pn beginsWith: 'Lepiter-' ].
-	"Implementation note: used to check for GToolkit prefix, but P7 has a GToolkit-Examples package. Lepiter, OTOH, could only be loaded in a GT image"
+	^ Smalltalk globals hasClassNamed: #GtWorld
 ]

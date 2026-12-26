@@ -1,1 +1,1 @@
-Package { #name : #BaselineOfSuperuser }
+Package { #name : 'BaselineOfSuperuser' }
